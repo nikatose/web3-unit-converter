@@ -106,6 +106,10 @@
 
                     result.textContent = raw.toString();
                 } else {
+                    if (!/^\d+$/.test(value)) {
+                        throw new Error("Raw amount must be a non-negative whole number.");
+                    }
+
                     const raw = BigInt(value);
 
                     const whole = raw / scale;
